@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle</title>
+    <link rel="stylesheet" href="CSS/toggle.css">
+</head>
+<body>
+    
+<div class="container">
+    <h1>Dark / Light Mode Toggle</h1>
+    <button id="toggleBtn"> Dark Mode</button>
+</div>
+
+<script>
+    const body = document.body;
+    const toggleBtn = document.getElementById("toggleBtn");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme) {
+        body.classList.add(savedTheme);
+        updateButton(savedTheme);
+    } else {
+        body.classList.add("light");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        if (body.classList.contains("light")) {
+            body.classList.remove("light");
+            body.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            updateButton("dark");
+        } else {
+            body.classList.remove("dark");
+            body.classList.add("light");
+            localStorage.setItem("theme", "light");
+            updateButton("light");
+        }
+    });
+
+    function updateButton(mode) {
+        if (mode === "dark") {
+            toggleBtn.textContent = " Light Mode";
+        } else {
+            toggleBtn.textContent = " Dark Mode";
+        }
+    }
+</script>
+</body>
+</html>
